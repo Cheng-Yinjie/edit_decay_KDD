@@ -1,4 +1,4 @@
-# Edit Inherit
+# Can Fine-Tuning Erase Edits? On the Fragile Coexistence of Knowledge Editing and Fine-tuning
 
 ## **Table of Contents**
 - [Settings](#settings)
@@ -15,6 +15,11 @@
 - [Code Reference](#code-reference)
   - [Model Editing](#model-editing)
   - [Model Fine-tuning](#model-fine-tuning)
+- [Results breakdown](#data-breakdown)
+  - [Overall KE Performance](#ke-perf)
+  - [Downstream-task Performance](#ds-perf)
+  - [Only Fine-tuning Edited or Non-Edited Layers](#selective-ft)
+  - [Activation-related analysis](#act-analysis)
 
 
 ## **Settings**
@@ -56,6 +61,13 @@ We use `zsRE` and `CounterFact` datasets for model editing, as introduced in pap
 
 ### **3. Models**
 For out experiments, we adopt the following models:
+| Model name | Year of release | Num of parameters | Huggingface handle |
+|---|---|---|---|
+| GPT2-XL | 2019 | 1.61B | openai-community/gpt2-xl |
+| GPT-J-6B | 2021 | 6.05B | EleutherAI/gpt-j-6b |
+| Llama2-7B-hf | 2023 | 6.74B | meta-llama/Llama-2-7b-hf |
+| Llama3.1-8B-Instruct | 2024 | 8.03B | meta-llama/Llama-3.1-8B-Instruct |
+| DeepSeek-R1-Distill-Llama-8B | 2025 | 8.03B | deepseek-ai/DeepSeek-R1-Distill-Llama-8B |
  - [gpt2-xl](https://huggingface.co/openai-community/gpt2-xl)
  - [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf)
  - [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
