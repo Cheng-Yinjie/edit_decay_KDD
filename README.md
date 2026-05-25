@@ -10,6 +10,7 @@
   - [Overall KE Performance](#ke-perf)
   - [Overall Downstream-task Performance](#ds-perf)
   - [Only Fine-tuning Edited or Non-Edited Layers](#selective-ft)
+  - [Results about DeepSeek](#deepseek_results)
   - [Activation-related analysis](#act-analysis)
 - [Examples](#examples)
   - [Basic Points](#basic-points)
@@ -96,7 +97,21 @@ To be notice, for Llama series, there are extra authentication steps:
     hf auth login
     ```
 
-  
+## **Supplementary materials**
+### **Results validation**
+see [`./supplementary_materials/results_validation`](./supplementary_materials/results_validation)
+### **Overall KE Performance**
+see [`./supplementary_materials/results_breakdown_ke`](./supplementary_materials/results_breakdown_ke)
+### **Overall Downstream-task Performance**
+see [`./supplementary_materials/results_breakdown_ft`](./supplementary_materials/results_breakdown_ft)
+### **Only Fine-tuning Edited or Non-Edited Layers**
+see [`./supplementary_materials/results_breakdown_selective_layer_FT`](./supplementary_materials/results_breakdown_selective_layer_FT)
+### **Results about DeepSeek**
+see [`./supplementary_materials/results_breakdown_deepseek`](./supplementary_materials/results_breakdown_deepseek)
+### **Activation-related analysis**
+see [`./supplementary_materials/results_breakdown_activation_analysis`](./supplementary_materials/results_breakdown_activation_analysis)
+
+
 ## **Examples**
 ### **Basic points**
 #### 1.1. HPC Parameters

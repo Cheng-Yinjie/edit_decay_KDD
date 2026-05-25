@@ -7,7 +7,7 @@ KE performance (%) of **GPT-J** being edited and then DoRA fine-tuned with speci
 [gptj_ft_selected_layers_ke.pdf](./gptj_ft_selected_layers_ke.pdf)\
 
 
-### Discussion
+### Experiment setups
 CF = COUNTERFACT dataset;\
 M_ed_ft_non-edited = fine-tuning only the layers that are not edited;\
 M_ed_ft_edited = fine-tuning only the layers that are edited;\
