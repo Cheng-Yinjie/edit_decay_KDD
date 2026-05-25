@@ -89,11 +89,16 @@ def run_finetune(
     if finetune_method in ["lora", "dora"]:
         # Specify layers to be finetuned
         target_modules_fnl = list()
+        layer_template = None
         if ft_layers:
             if "llama-2" in model_name.lower():
-                for layer_idx in ft_layers:
-                    for module_name in target_modules:
-                        target_modules_fnl.append(f"model.layers.{layer_idx}.self_attn.{module_name}")
+                layer_template = "model.layers.{}.self_attn.{}"
+            elif "gpt-j" in model_name.lower():
+                layer_template = "transformer.h.{}.attn.{}"
+
+            for layer_idx in ft_layers:
+                for module_name in target_modules:
+                    target_modules_fnl.append(layer_template.format(layer_idx, module_name))
         else:
             target_modules_fnl = target_modules
 

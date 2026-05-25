@@ -1,0 +1,38 @@
+\begin{table*}
+\centering
+\caption{GPT2-XL's KE performance (\%) under different FT settings (No fine-tuning\textsuperscript{2}, LoRA, DoRA and full fine-tuning\textsuperscript{3}) across various KE method (MEMIT, AlphaEdit) and datasets (zsRE and COUNTERFACT\textsuperscript{4}).}
+\begin{tabular}{lcclcccclcccc}
+\toprule
+ &  &  &  & \multicolumn{4}{c}{\textbf{MEMIT}} &  & \multicolumn{4}{c}{\textbf{AlphaEdit}} \\
+ \cmidrule(lr){4-8}\cmidrule(lr){9-13}
+\multirow{-2}{*}{\textbf{Dataset}} & \multirow{-2}{*}{\textbf{\#Edit}} & \multirow{-2}{*}{\textbf{Metrics}} &  & No ft\textsuperscript{2} & LoRA & DoRA & Full ft &   & No ft & LoRA & DoRA & Full ft\textsuperscript{3} \\
+\midrule
+ &  & ES &  & 32.80 & \textcolor{darkgreen}{32.74} & \textcolor{darkpink}{32.87} & \textcolor{darkgreen}{18.04} &   & 32.80 & \textcolor{darkgreen}{32.74} & \textcolor{darkpink}{32.87} & \textcolor{darkgreen}{18.04} \\
+ &  & PS&  & 35.60 & \textcolor{darkgreen}{35.32} & \textcolor{darkpink}{35.62} & \textcolor{darkgreen}{17.57} &   & 35.60 & \textcolor{darkgreen}{35.32} & \textcolor{darkpink}{35.62} & \textcolor{darkgreen}{17.57} \\
+ & \multirow{-3}{*}{0} & NS &  & 23.76 & \textcolor{darkgreen}{23.70} & \textcolor{darkgreen}{23.75} & \textcolor{darkpink}{24.64} &   & 23.76 & \textcolor{darkgreen}{23.70} & \textcolor{darkgreen}{23.75} & \textcolor{darkpink}{24.64} \\ \cmidrule(lr){2-13}
+ &  & ES &  & 80.00 & \textcolor{darkgreen}{58.37} & \textcolor{darkgreen}{58.39} & \textcolor{darkpink}{81.16} &  & 97.18 & \textcolor{darkgreen}{67.80} & \textcolor{darkgreen}{76.72} & \textcolor{darkgreen}{18.04} \\
+ &  & PS&  & 76.10 & \textcolor{darkgreen}{52.94} & \textcolor{darkgreen}{53.86} & \textcolor{darkgreen}{74.30} &  & 93.60 & \textcolor{darkgreen}{58.42} & \textcolor{darkgreen}{64.35} & \textcolor{darkgreen}{17.57} \\
+ & \multirow{-3}{*}{$10^2$} & NS &  & 25.75 & \textcolor{darkgreen}{24.57} & \textcolor{darkgreen}{24.98} & \textcolor{darkgreen}{25.79} &  & 25.06 & \textcolor{darkgreen}{27.11} & \textcolor{darkgreen}{24.48} & \textcolor{darkgreen}{24.64} \\ \cmidrule(lr){2-13}
+ &  & ES &  & 77.85 & \textcolor{darkgreen}{43.51} & \textcolor{darkgreen}{45.18} & \textcolor{darkpink}{81.22} &  & 93.13 & \textcolor{darkgreen}{54.52} & \textcolor{darkgreen}{55.11} & \textcolor{darkgreen}{24.74} \\
+ &  & PS&  & 73.42 & \textcolor{darkgreen}{42.87} & \textcolor{darkgreen}{43.62} & \textcolor{darkpink}{74.92} &  & 87.03 & \textcolor{darkgreen}{48.61} & \textcolor{darkgreen}{50.64} & \textcolor{darkgreen}{23.86} \\
+ & \multirow{-3}{*}{$10^3$} & NS &  & 26.22 & \textcolor{darkgreen}{23.57} & \textcolor{darkgreen}{24.35} & \textcolor{darkgreen}{25.76} &  & 25.22 & \textcolor{darkgreen}{25.43} & \textcolor{darkgreen}{26.07} & \textcolor{darkgreen}{24.00} \\ \cmidrule(lr){2-13}
+ &  & ES &  & 62.61 & \textcolor{darkgreen}{20.34} & \textcolor{darkgreen}{20.65} & \textcolor{darkpink}{63.39} &  & 62.34 & \textcolor{darkgreen}{25.80} & \textcolor{darkgreen}{27.47} & \textcolor{darkgreen}{22.09} \\
+ &  & PS&  & 57.68 & \textcolor{darkgreen}{19.63} & \textcolor{darkgreen}{19.89} & \textcolor{darkgreen}{57.87} &  & 54.84 & \textcolor{darkgreen}{24.36} & \textcolor{darkgreen}{26.17} & \textcolor{darkgreen}{21.13} \\
+\multirow{-12}{*}{zsRE} & \multirow{-3}{*}{$10^4$} & NS &  & 25.81 & \textcolor{darkgreen}{24.59} & \textcolor{darkgreen}{24.76} & \textcolor{darkgreen}{24.83} &  & 21.31 & \textcolor{darkgreen}{23.69} & \textcolor{darkgreen}{24.17} & \textcolor{darkgreen}{23.67} \\
+\midrule
+ &  & ES &  & 20.00 & \textcolor{darkpink}{20.13} & \textcolor{darkpink}{20.14} & \textcolor{darkgreen}{19.00} &  & 20.00 & \textcolor{darkpink}{20.13} & \textcolor{darkpink}{20.14} & \textcolor{darkgreen}{19.00} \\
+ &  & PS&  & 35.00 & \textcolor{darkgreen}{35.21} & \textcolor{darkpink}{35.17} & \textcolor{darkgreen}{22.50} &  & 35.00 & \textcolor{darkgreen}{35.21} & \textcolor{darkpink}{35.17} & \textcolor{darkgreen}{22.50} \\
+ & \multirow{-3}{*}{0} & NS &  & 69.00 & \textcolor{darkgreen}{68.93} & \textcolor{darkgreen}{68.97} & \textcolor{darkpink}{79.40} &  & 69.00 & \textcolor{darkgreen}{68.93} & \textcolor{darkgreen}{68.97} & \textcolor{darkpink}{79.40} \\ \cmidrule(lr){2-13}
+ &  & ES &  & 97.00 & \textcolor{darkgreen}{83.00} & \textcolor{darkgreen}{82.00} & \textcolor{darkgreen}{97.00} &  & 100.00 & \textcolor{darkgreen}{96.00} & \textcolor{darkgreen}{98.00} & \textcolor{darkgreen}{19.00} \\
+ &  & PS&  & 86.50 & \textcolor{darkgreen}{71.00} & \textcolor{darkgreen}{70.50} & \textcolor{darkgreen}{84.50} &  & 98.00 & \textcolor{darkgreen}{87.50} & \textcolor{darkgreen}{93.00} & \textcolor{darkgreen}{22.00} \\
+ & \multirow{-3}{*}{$10^2$} & NS &  & 76.40 & \textcolor{darkpink}{77.30} & \textcolor{darkpink}{77.50} & \textcolor{darkgreen}{76.20} &  & 73.90 & \textcolor{darkgreen}{76.60} & \textcolor{darkgreen}{76.60} & \textcolor{darkgreen}{79.40} \\ \cmidrule(lr){2-13}
+ &  & ES &  & 93.40 & \textcolor{darkgreen}{78.37} & \textcolor{darkgreen}{78.50} & \textcolor{darkgreen}{92.60} &  & 100.00 & \textcolor{darkgreen}{89.30} & \textcolor{darkgreen}{90.55} & \textcolor{darkgreen}{21.92} \\
+ &  & PS&  & 81.35 & \textcolor{darkgreen}{64.43} & \textcolor{darkgreen}{63.45} & \textcolor{darkgreen}{79.55} &  & 95.75 & \textcolor{darkgreen}{74.55} & \textcolor{darkgreen}{77.03} & \textcolor{darkgreen}{24.66} \\
+ & \multirow{-3}{*}{$10^3$} & NS &  & 75.32 & \textcolor{darkpink}{76.27} & \textcolor{darkpink}{76.45} & \textcolor{darkgreen}{75.62} &  & 72.44 & \textcolor{darkpink}{75.25} & \textcolor{darkpink}{73.20} & \textcolor{darkgreen}{78.20} \\ \cmidrule(lr){2-13}
+ &  & ES &  & 79.17 & \textcolor{darkgreen}{62.10} & \textcolor{darkgreen}{61.97} & \textcolor{darkgreen}{78.03} &  & 92.94 & \textcolor{darkgreen}{53.91} & \textcolor{darkgreen}{57.65} & \textcolor{darkgreen}{21.92} \\
+ &  & PS&  & 65.44 & \textcolor{darkgreen}{44.47} & \textcolor{darkgreen}{44.43} & \textcolor{darkgreen}{63.74} &  & 76.33 & \textcolor{darkgreen}{41.94} & \textcolor{darkgreen}{45.77} & \textcolor{darkgreen}{24.66} \\
+\multirow{-12}{*}{CF\textsuperscript{4}} & \multirow{-3}{*}{$10^4$} & NS &  & 69.83 & \textcolor{darkgreen}{63.37} & \textcolor{darkgreen}{63.53} & \textcolor{darkpink}{70.16} &  & 64.68 & \textcolor{darkpink}{71.81} & \textcolor{darkpink}{70.32} & \textcolor{darkpink}{78.20} \\
+\bottomrule
+\end{tabular}
+\label{tab:over_ke_perf_gpt2}
+\end{table*}

@@ -1,0 +1,24 @@
+\begin{table*}
+\centering
+\caption{Downstream task performances (\%) of GPT-J ($M_{\text{ed\_ft}}$) edited on COUNTERFACT\textsuperscript{1} dataset and then being full fine-tuned or not fine-tuned.}
+\resizebox{0.8\textwidth}{!}{
+\begin{tabular}{ccccccccccccccc}
+\toprule
+\multirow{3}{*}{\textbf{CF\textsuperscript{1}}} & \multicolumn{7}{c}{\textbf{No fine-tuning}} & \multicolumn{7}{c}{\textbf{Full fine-tuning}} \\
+ &  & \multicolumn{3}{c}{MEMIT} & \multicolumn{3}{c}{AlphaEdit} &  & \multicolumn{3}{c}{MEMIT} & \multicolumn{3}{c}{MEMIT} \\
+ \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+ & No edit & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$ & No edit & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$ \\
+\midrule
+BoolQ & 56.57 & 21.93 & 40.34 & 57.16 & 19.27 & 4.37 & 9.20 & 33.61 & 38.69 & 38.32 & 30.70 & 26.57 & 44.37 & 33.15 \\
+PIQA & 1.36 & 1.58 & 0.65 & 13.06 & 1.47 & 1.69 & 0.27 & 45.38 & 38.41 & 50.49 & 46.52 & 37.76 & 44.83 & 47.44 \\
+SIQA & 0.41 & 0.36 & 0.90 & 0.46 & 0.67 & 2.10 & 4.09 & 46.47 & 45.75 & 40.53 & 39.15 & 48.11 & 43.40 & 35.06 \\
+HellaSwag & 0.03 & 0.01 & 0.33 & 2.68 & 0.03 & 0.41 & 0.07 & 18.49 & 24.72 & 26.84 & 21.51 & 22.66 & 17.55 & 16.54 \\
+WinoGrande & 30.23 & 0.16 & 0.32 & 0.00 & 0.39 & 0.08 & 0.00 & 51.78 & 51.38 & 52.01 & 50.83 & 51.14 & 30.54 & 36.86 \\
+ARC-e, & 1.64 & 1.73 & 3.07 & 2.61 & 1.94 & 2.99 & 8.84 & 42.09 & 44.57 & 39.52 & 29.84 & 45.20 & 35.23 & 24.03 \\
+ARC-c & 1.02 & 1.19 & 2.73 & 1.79 & 1.37 & 3.24 & 7.51 & 32.08 & 32.08 & 27.99 & 24.23 & 34.30 & 25.68 & 28.07 \\
+openbookqa & 1.20 & 1.80 & 2.40 & 4.60 & 1.80 & 2.40 & 13.00 & 29.40 & 32.40 & 33.40 & 18.40 & 32.60 & 28.40 & 23.00 \\ 
+\bottomrule
+\end{tabular}
+}
+\label{tab:ds_breakdown_gptj_cf_ftgroup1}
+\end{table*}

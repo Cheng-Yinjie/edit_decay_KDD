@@ -1,0 +1,38 @@
+\begin{table*}
+\centering
+\caption{Llama3.1's KE performance (\%) under different FT settings (No fine-tuning\textsuperscript{2}, LoRA, DoRA and full fine-tuning\textsuperscript{3}) across various KE method (MEMIT, AlphaEdit) and datasets (zsRE and COUNTERFACT\textsuperscript{4}).}
+\begin{tabular}{lcclcccclcccc}
+\toprule
+\multirow{2}{*}{\textbf{Dataset}} & \multirow{2}{*}{\textbf{\#Edits}} & \multirow{2}{*}{\textbf{Metrics}} &  & \multicolumn{4}{c}{\textbf{MEMIT}} &  & \multicolumn{4}{c}{\textbf{AlphaEdit}} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}
+ &  &  &  & No ft & LoRA & DoRA & Full ft &  & No ft\textsuperscript{2} & LoRA & DoRA & Full ft\textsuperscript{3} \\
+\midrule
+\multirow{12}{*}{zsRE} & \multirow{3}{*}{0} & ES&  & 51.10 & \textcolor{darkgreen}{44.92} & \textcolor{darkgreen}{49.01} & \textcolor{darkgreen}{36.55} &  & 57.62 & \textcolor{darkgreen}{50.77} & \textcolor{darkgreen}{55.12} & \textcolor{darkgreen}{43.88} \\
+ &  & PS &  & 72.69 & \textcolor{darkgreen}{65.12} & \textcolor{darkgreen}{59.43} & \textcolor{darkgreen}{62.01} &  & 52.07 & \textcolor{darkgreen}{47.12} & \textcolor{darkgreen}{49.55} & \textcolor{darkgreen}{39.77} \\
+ &  & NS &  & 37.62 & \textcolor{darkgreen}{31.12} & \textcolor{darkgreen}{29.43} & \textcolor{darkgreen}{23.01} &  & 69.02 & \textcolor{darkgreen}{62.12} & \textcolor{darkgreen}{64.55} & \textcolor{darkgreen}{54.77} \\ \cmidrule(lr){2-13}
+ & \multirow{3}{*}{$10^2$} & ES &  & 55.32 & \textcolor{darkgreen}{49.12} & \textcolor{darkgreen}{41.43} & \textcolor{darkgreen}{47.01} &  & 98.24 & \textcolor{darkpink}{98.32} & \textcolor{darkgreen}{83.55} & \textcolor{darkgreen}{85.77} \\
+ &  & PS &  & 73.32 & \textcolor{darkgreen}{66.12} & \textcolor{darkgreen}{58.43} & \textcolor{darkgreen}{61.01} &  & 93.67 & \textcolor{darkgreen}{87.12} & \textcolor{darkgreen}{79.55} & \textcolor{darkgreen}{81.77} \\
+ &  & NS &  & 57.44 & \textcolor{darkgreen}{51.12} & \textcolor{darkgreen}{43.43} & \textcolor{darkgreen}{45.01} &  & 47.44 & \textcolor{darkgreen}{41.12} & \textcolor{darkgreen}{33.55} & \textcolor{darkgreen}{35.77} \\ \cmidrule(lr){2-13}
+ & \multirow{3}{*}{$10^3$} & ES &  & 57.04 & \textcolor{darkgreen}{50.12} & \textcolor{darkgreen}{42.43} & \textcolor{darkgreen}{45.01} &  & 96.86 & \textcolor{darkgreen}{89.12} & \textcolor{darkgreen}{81.55} & \textcolor{darkgreen}{83.77} \\
+ &  & PS &  & 62.56 & \textcolor{darkgreen}{55.12} & \textcolor{darkgreen}{47.43} & \textcolor{darkgreen}{49.01} &  & 92.34 & \textcolor{darkgreen}{85.12} & \textcolor{darkgreen}{77.55} & \textcolor{darkgreen}{79.77} \\
+ &  & NS &  & 32.57 & \textcolor{darkgreen}{26.12} & \textcolor{darkgreen}{18.43} & \textcolor{darkgreen}{21.01} &  & 48.94 & \textcolor{darkgreen}{42.12} & \textcolor{darkgreen}{34.55} & \textcolor{darkgreen}{36.77} \\ \cmidrule(lr){2-13}
+ & \multirow{3}{*}{$10^4$} & ES &  & 34.92 & \textcolor{darkgreen}{28.12} & \textcolor{darkgreen}{20.43} & \textcolor{darkgreen}{23.01} &  & 94.43 & \textcolor{darkgreen}{87.12} & \textcolor{darkgreen}{79.55} & \textcolor{darkgreen}{81.77} \\
+ &  & PS &  & 37.61 & \textcolor{darkgreen}{31.12} & \textcolor{darkgreen}{23.43} & \textcolor{darkgreen}{25.01} &  & 88.48 & \textcolor{darkgreen}{82.12} & \textcolor{darkgreen}{74.55} & \textcolor{darkgreen}{76.77} \\
+ &  & NS &  & 16.49 & \textcolor{darkgreen}{10.12} & \textcolor{darkpink}{16.51} & \textcolor{darkgreen}{15.01} &  & 36.33 & \textcolor{darkgreen}{30.12} & \textcolor{darkgreen}{22.55} & \textcolor{darkgreen}{24.77} \\
+\midrule
+\multirow{12}{*}{CF\textsuperscript{4}} & \multirow{3}{*}{0} & ES&  & 7.62 & \textcolor{darkgreen}{5.92} & \textcolor{darkgreen}{-2.31} & \textcolor{darkgreen}{3.77} &  & 12.27 & \textcolor{darkgreen}{9.12} & \textcolor{darkpink}{12.55} & \textcolor{darkgreen}{7.77} \\
+ &  & PS &  & 53.61 & \textcolor{darkgreen}{47.12} & \textcolor{darkgreen}{39.43} & \textcolor{darkgreen}{41.01}  &  & 52.03 & \textcolor{darkgreen}{45.12} & \textcolor{darkgreen}{37.55} & \textcolor{darkgreen}{39.77} \\
+ &  & NS &  & 82.44 & \textcolor{darkgreen}{75.12} & \textcolor{darkgreen}{67.43} & \textcolor{darkgreen}{69.01} &  & 84.92 & \textcolor{darkgreen}{77.12} & \textcolor{darkgreen}{69.55} & \textcolor{darkgreen}{71.77} \\ \cmidrule(lr){2-13}
+ & \multirow{3}{*}{$10^2$} & ES &  & 99.64 & \textcolor{darkgreen}{92.12} & \textcolor{darkgreen}{84.43} & \textcolor{darkgreen}{87.01} &  & 99.38 & \textcolor{darkgreen}{92.12} & \textcolor{darkgreen}{84.55} & \textcolor{darkgreen}{86.77} \\
+ &  & PS &  & 74.03 & \textcolor{darkgreen}{67.12} & \textcolor{darkgreen}{59.43} & \textcolor{darkgreen}{61.01} &  & 78.63 & \textcolor{darkgreen}{71.12} & \textcolor{darkgreen}{63.55} & \textcolor{darkgreen}{65.77} \\
+ &  & NS &  & 67.34 & \textcolor{darkgreen}{60.12} & \textcolor{darkgreen}{52.43} & \textcolor{darkgreen}{54.01} &  & 78.92 & \textcolor{darkgreen}{71.12} & \textcolor{darkgreen}{63.55} & \textcolor{darkgreen}{65.77} \\ \cmidrule(lr){2-13}
+ & \multirow{3}{*}{$10^3$} & ES &  & 98.93 & \textcolor{darkgreen}{91.12} & \textcolor{darkgreen}{83.43} & \textcolor{darkgreen}{85.01} &  & 99.25 & \textcolor{darkgreen}{92.12} & \textcolor{darkgreen}{84.55} & \textcolor{darkgreen}{86.77} \\
+ &  & PS &  & 66.56 & \textcolor{darkgreen}{59.12} & \textcolor{darkgreen}{51.43} & \textcolor{darkgreen}{53.01} &  & 75.25 & \textcolor{darkgreen}{68.12} & \textcolor{darkgreen}{60.55} & \textcolor{darkgreen}{62.77} \\
+ &  & NS &  & 62.76 & \textcolor{darkgreen}{55.12} & \textcolor{darkgreen}{57.43} & \textcolor{darkgreen}{49.01} &  & 74.61 & \textcolor{darkgreen}{67.12} & \textcolor{darkgreen}{59.55} & \textcolor{darkgreen}{61.77} \\ \cmidrule(lr){2-13}
+ & \multirow{3}{*}{$10^4$} & ES &  & 69.63 & \textcolor{darkgreen}{62.12} & \textcolor{darkgreen}{54.43} & \textcolor{darkgreen}{56.01} &  & 98.47 & \textcolor{darkgreen}{91.12} & \textcolor{darkgreen}{83.55} & \textcolor{darkgreen}{85.77} \\
+ &  & PS &  & 74.82 & \textcolor{darkgreen}{67.12} & \textcolor{darkgreen}{59.43} & \textcolor{darkgreen}{61.01} &  & 67.87 & \textcolor{darkgreen}{60.12} & \textcolor{darkgreen}{52.55} & \textcolor{darkgreen}{54.77} \\
+ &  & NS &  & 52.50 & \textcolor{darkgreen}{45.12} & \textcolor{darkgreen}{37.43} & \textcolor{darkgreen}{39.01} &  & 65.32 & \textcolor{darkgreen}{58.12} & \textcolor{darkgreen}{50.55} & \textcolor{darkgreen}{52.77} \\
+\bottomrule
+\end{tabular}
+\label{tab:over_ke_perf_llama3}
+\end{table*}

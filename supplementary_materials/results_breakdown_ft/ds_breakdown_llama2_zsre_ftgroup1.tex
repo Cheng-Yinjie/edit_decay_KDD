@@ -1,0 +1,24 @@
+\begin{table*}
+\centering
+\caption{Downstream task performances (\%) of Llama2 ($M_{\text{ed\_ft}}$) edited on zsRE dataset and then being full fine-tuned or not fine-tuned.}
+\resizebox{0.8\textwidth}{!}{
+\begin{tabular}{ccccccccccccccc}
+\toprule
+\multirow{3}{*}{\textbf{zsRE}} & \multicolumn{7}{c}{\textbf{No fine-tuning}} & \multicolumn{7}{c}{\textbf{Full fine-tuning}} \\
+ &  & \multicolumn{3}{c}{MEMIT} & \multicolumn{3}{c}{AlphaEdit} &  & \multicolumn{3}{c}{MEMIT} & \multicolumn{3}{c}{MEMIT} \\
+ \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+ & No edit & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$ & No edit & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$ \\
+\midrule
+BoolQ & 10.31 & 4.46 & 57.92 & 55.74 & 6.79 & 8.84 & 48.29 & 62.14 & 62.17 & 61.62 & 62.11 & 61.65 & 61.53 & 62.17 \\
+PIQA & 0.16 & 0.11 & 5.06 & 0.20 & 0.16 & 0.11 & 0.22 & 70.84 & 46.46 & 42.17 & 28.07 & 34.28 & 32.64 & 50.22 \\
+SIQA & 2.15 & 0.26 & 16.17 & 1.52 & 3.99 & 4.55 & 0.41 & 61.26 & 22.88 & 31.83 & 31.99 & 17.96 & 34.08 & 27.43 \\
+HellaSwag & 0.00 & 0.58 & 0.58 & 0.00 & 0.00 & 0.00 & 0.00 & 15.77 & 3.50 & 12.67 & 32.96 & 42.06 & 7.35 & 23.16 \\
+WinoGrande & 0.00 & 0.16 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 61.72 & 59.19 & 50.51 & 52.09 & 72.53 & 59.59 & 34.25 \\
+ARC-e, & 0.67 & 0.21 & 11.78 & 0.52 & 0.80 & 0.97 & 0.04 & 65.07 & 41.33 & 22.77 & 28.11 & 29.34 & 48.48 & 3.91 \\
+ARC-c & 0.43 & 0.43 & 9.90 & 0.24 & 0.43 & 0.43 & 0.09 & 46.59 & 23.04 & 19.11 & 24.66 & 23.38 & 34.04 & 3.16 \\
+openbookqa & 0.40 & 0.40 & 16.00 & 0.00 & 0.40 & 1.20 & 0.20 & 53.60 & 27.40 & 27.00 & 24.00 & 29.80 & 46.40 & 3.80 \\
+\bottomrule
+\end{tabular}
+}
+\label{tab:ds_breakdown_llama2_zsre_ftgroup1}
+\end{table*}

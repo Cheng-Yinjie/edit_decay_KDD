@@ -1,0 +1,19 @@
+\begin{table*}[h]
+\centering
+\vspace{3pt}
+\small
+\caption{KE performance GPT-J-based model. Naming format are identical to Table~\ref{tab:ft_selected_layers_keperf}. Example 1\textsuperscript{1}: GPT-J bing edited 100 zsRE facts using MEMIT and fine-tuned by DoRA; Example 2\textsuperscript{2}: GPT-J bing edited 100 COUNTERFACT facts using AlphaEdit and fine-tuned by DoRA. GPT-J\textsuperscript{3, 4} are GPT-Js without KE and fine-tuning, being evaluated by zsRE and COUNTERFACT, respectively. Naming format are identical to Table~\ref{tab:ft_selected_layers_keperf}.}
+\resizebox{0.8\textwidth}{!}{
+\begin{tabular}{cclcccclclcccc}
+\toprule
+\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}KE \\ performance\end{tabular}} & GPT-J\textsuperscript{3} &  & \multicolumn{4}{c}{Example 1\textsuperscript{1}} &  & GPT-J\textsuperscript{4} &  & \multicolumn{4}{c}{Example 2\textsuperscript{2}} \\
+ & $M$ &  & $M_{ed}$ & $M_{ed\_ft\_all}$ & $M_{ed\_ft\_edited}$ & $M_{ed\_ft\_non-edited}$ &  & $M$ &  & $M_{ed}$ & $M_{ed\_ft\_all}$ & $M_{ed\_ft\_edited}$ &  $M_{ed\_ft\_non-edited}$ \\
+\midrule
+Efficacy & 23.47 &  & 99.07 & 89.87 & 95.79 & 86.39 &  & 15.00 &  & 100.00 & 100.00 & 100.00 & 100.00 \\
+Paraphrase & 23.17 &  & 95.76 & 84.62 & 91.12 & 84.43 &  & 16.50 &  & 98.50 & 94.00 & 97.00 & 94.50 \\
+Specificity & 28.35 &  & 28.74 & 27.64 & 29.13 & 25.71 &  & 84.40 &  & 81.10 & 80.50 & 81.00 & 80.40 \\
+\bottomrule
+\end{tabular}
+}
+\label{tab:ft_selected_layers_keperf2}
+\end{table*}

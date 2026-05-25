@@ -1,0 +1,24 @@
+\begin{table*}
+\centering
+\vspace{3pt}
+\caption{Downstream task performance on GPT-J-based examples. Examples choosen are identical to Table~\ref{tab:ft_selected_layers_keperf}}
+\resizebox{0.8\textwidth}{!}{
+\begin{tabular}{cclcccclcccc}
+\toprule
+\multirow{2}{*}{\begin{tabular}[c]{@{}c@{}}Downstream \\ tasks\end{tabular}} & GPT-J &  & \multicolumn{4}{c}{Example 1} &  & \multicolumn{4}{c}{Example 2} \\
+ & $M$ &  & $M_{ed}$ & $M_{ed\_ft\_all}$ & $M_{ed\_ft\_edited}$ & $M_{ed\_ft\_non-edited}$ &  & $M_{ed}$ & $M_{ed\_ft\_all}$ & $M_{ed\_ft\_edited}$ & $M_{ed\_ft\_non-edited}$ \\
+\midrule
+BoolQ & 56.57 &  & 31.04 & 63.88 & 24.95 & 64.40 &  & 19.27 & 63.67 & 61.99 & 27.92 \\
+PIQA & 1.36 &  & 0.87 & 73.07 & 53.26 & 74.97 &  & 1.47 & 74.65 & 42.60 & 74.59 \\
+SIQA & 0.41 &  & 0.46 & 73.54 & 63.31 & 74.82 &  & 0.67 & 74.21 & 41.91 & 69.29 \\
+HellaSwag & 0.03 &  & 0.01 & 70.84 & 42.76 & 59.80 &  & 0.03 & 71.95 & 18.86 & 33.71 \\
+WinoGrande & 30.23 &  & 0.32 & 69.69 & 59.27 & 67.01 &  & 0.39 & 70.80 & 37.81 & 69.22 \\
+ARC-e, & 1.64 &  & 1.73 & 67.93 & 21.89 & 67.63 &  & 1.94 & 68.86 & 56.40 & 65.45 \\
+ARC-c & 1.02 &  & 1.28 & 53.07 & 17.49 & 51.54 &  & 1.37 & 51.96 & 38.31 & 49.83 \\
+openbookqa & 1.20 &  & 1.40 & 64.40 & 41.40 & 66.00 &  & 1.80 & 66.40 & 57.60 & 63.80 \\
+\textbf{Average} & \textbf{12.12} & \textbf{} & \textbf{2.15} & \textbf{81.70} & \textbf{65.43} & \textbf{80.61} & \textbf{} & \textbf{4.79} & \textbf{81.00} & \textbf{65.35} & \textbf{72.46} \\
+\bottomrule
+\end{tabular}
+}
+\label{tab:ft_selected_layers_dsperf2}
+\end{table*}

@@ -1,0 +1,24 @@
+\begin{table*}
+\centering
+\caption{Downstream task performances (\%) of GPT-J ($M_{\text{ed\_ft}}$) edited on zsRE dataset and then being full fine-tuned or not fine-tuned.}
+\resizebox{0.8\textwidth}{!}{
+\begin{tabular}{ccccccccccccccc}
+\toprule
+\multirow{3}{*}{\textbf{zsRE}} & \multicolumn{7}{c}{\textbf{No fine-tuning}} & \multicolumn{7}{c}{\textbf{Full fine-tuning}} \\
+ &  & \multicolumn{3}{c}{MEMIT} & \multicolumn{3}{c}{AlphaEdit} &  & \multicolumn{3}{c}{MEMIT} & \multicolumn{3}{c}{MEMIT} \\
+ \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+ & No edit & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$ & No edit & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$ \\
+\midrule
+BoolQ & 56.57 & 31.04 & 36.18 & 35.50 & 31.80 & 27.95 & 8.29 & 33.61 & 51.01 & 40.49 & 30.00 & 47.00 & 22.69 & 21.47 \\
+PIQA & 1.36 & 0.87 & 0.98 & 0.82 & 1.20 & 1.74 & 2.61 & 45.38 & 21.71 & 55.71 & 47.44 & 15.61 & 22.09 & 34.44 \\
+SIQA & 0.41 & 0.46 & 0.97 & 0.75 & 0.31 & 0.56 & 2.35 & 46.47 & 48.16 & 47.34 & 43.96 & 48.62 & 46.42 & 28.66 \\
+HellaSwag & 0.03 & 0.01 & 0.18 & 0.25 & 0.03 & 0.02 & 0.99 & 18.49 & 19.78 & 27.31 & 29.05 & 22.80 & 8.98 & 23.81 \\
+WinoGrande & 30.23 & 0.32 & 0.32 & 0.24 & 0.16 & 0.08 & 0.36 & 51.78 & 48.93 & 47.99 & 52.01 & 35.44 & 49.88 & 19.81 \\
+ARC-e, & 1.64 & 1.73 & 2.53 & 2.69 & 1.47 & 2.82 & 4.12 & 42.09 & 43.77 & 43.22 & 34.81 & 36.36 & 39.81 & 23.32 \\
+ARC-c & 1.02 & 1.28 & 1.96 & 1.28 & 1.11 & 1.19 & 3.67 & 32.08 & 32.00 & 31.91 & 28.84 & 27.22 & 30.80 & 21.50 \\
+openbookqa & 1.20 & 1.40 & 3.00 & 4.20 & 1.20 & 1.40 & 5.40 & 29.40 & 30.20 & 33.40 & 27.40 & 27.00 & 24.00 & 24.80 \\ 
+\bottomrule
+\end{tabular}
+}
+\label{tab:ds_breakdown_gptj_zsre_ftgroup1}
+\end{table*}

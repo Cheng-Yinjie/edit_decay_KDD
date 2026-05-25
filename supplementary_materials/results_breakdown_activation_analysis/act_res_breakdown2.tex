@@ -1,0 +1,19 @@
+\begin{table*}
+\centering
+\caption{Directional similarity result breakdown}
+\resizebox{0.8\textwidth}{!}{
+\begin{tabular}{l|ccc|ccc|ccc}
+\toprule
+\multirow{2}{*}{\textbf{Metrics}} & \multicolumn{3}{c|}{\textbf{GPT2-XL}} & \multicolumn{3}{c|}{\textbf{GPT-J}} & \multicolumn{3}{c}{\textbf{Llama2}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+& \textbf{M\_ed - M\_ft} & \textbf{M\_ed\_ft - M\_ft} & \textbf{M\_ed\_ft - M\_ed} & \textbf{M\_ed - M\_ft} & \textbf{M\_ed\_ft - M\_ft} & \textbf{M\_ed\_ft - M\_ed} & \textbf{M\_ed - M\_ft} & \textbf{M\_ed\_ft - M\_ft} & \textbf{M\_ed\_ft - M\_ed} \\
+\midrule
+Max  & 0.04 & 0.76 & 0.15 & 0.4  & 0.62 & 0.63 & 0.2  & 0.68 & 0.24 \\
+Min  & 0    & 0    & 0    & 0    & 0    & 0    & 0    & 0.44 & 0    \\
+Std. & 0    & 0.51 & 0.04 & 0.18 & 0.52 & 0.38 & 0.12 & 0.6  & 0.17 \\
+Avg. & 0.02 & 0.29 & 0.05 & 0.15 & 0.12 & 0.2  & 0.08 & 0.09 & 0.07 \\
+\bottomrule
+\end{tabular}
+}
+\label{tab:act_res_breakdown2}
+\end{table*}

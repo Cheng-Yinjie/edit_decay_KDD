@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{DeepSeek's KE performance (\%) using MEMIT across editing datasets and different settings of editing layers: GPT2-XL\textsuperscript{1} means using GPT2-XL's editing layer settings \citep{meng2023masseditingmemorytransformer}, Llama2\textsuperscript{2} means using Llama2's editing layer settings \citep{gupta-etal-2024-unified}, CTFC-determined\textsuperscript{3} means layers are determined by Casual Tracing with Frozen Components (CTFC) \citep{meng2023masseditingmemorytransformer}.}
+\resizebox{0.5\textwidth}{!}{
+\begin{tabular}{cccccccc}
+\toprule
+\textbf{\begin{tabular}{@{}c@{}}\textbf{Editing layer} \\\textbf{settings}\end{tabular}} & \textbf{\#Edits} & \multicolumn{3}{c}{\textbf{zsRE}} & \multicolumn{3}{c}{\textbf{COUNTERFACT}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+ &  & ES & PS & NS & ES & PS & NS \\ 
+\midrule
+ & 0 & 24.69 & 25.24 & 21.21 & 16.00 & 18.00 & 83.20 \\
+ & $10^2$ & 28.39 & 45.50 & 10..97 & 97.00 & 82.00 & 63.00 \\
+ & $10^3$ & 18.97 & 23.83 & 3.99 & 93.30 & 73.55 & 61.65 \\
+\multirow{-4}{*}{GPT2-XL\textsuperscript{1}} & $10^4$ & \textcolor{darkpink}{3.53} & \textcolor{darkpink}{14.92} & \textcolor{darkpink}{2.02} & 87.09 & 60.70 & 50.70 \\ 
+\midrule
+ & 0 & 24.69 & 25.24 & 21.21 & 16.00 & 18.00 & 83.20 \\
+ & $10^2$ & 28.69 & 29.57 & 32.06 & 97.00 & 95.00 & 68.50 \\
+ & $10^3$ & 31.65 & 30.54 & 33.62 & 79.50 & 64.45 & 53.20 \\
+\multirow{-4}{*}{Llama2\textsuperscript{2}} & $10^4$ & \textcolor{darkpink}{0.55} & \textcolor{darkpink}{0.59} & \textcolor{darkpink}{2.84} & 65.98 & 56.66 & 48.98 \\
+\midrule
+ & 0 & 24.69 & 25.24 & 21.21 & 16.00 & 18.00 & 83.20 \\
+ & $10^2$ & 31.19 & 31.82 & 31.89 & 86.00 & 66.50 & 56.50 \\
+ & $10^3$ & 20.17 & 18.89 & 28.26 & 72.20 & 60.90 & 51.01 \\
+\multirow{-4}{*}{CTFC-determined\textsuperscript{3}} & $10^4$ & \textcolor{darkpink}{0.40} & \textcolor{darkpink}{0.52} & \textcolor{darkpink}{4.14} & 69.03 & 58.06 & 49.76 \\
+\bottomrule
+\end{tabular}
+}
+\label{tab:deepseek_keperf}
+\end{table*}

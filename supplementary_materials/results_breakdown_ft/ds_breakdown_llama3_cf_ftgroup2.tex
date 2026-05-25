@@ -1,0 +1,25 @@
+\begin{table*}
+\centering
+\caption{Downstream task performances (\%) of Llama3.1 ($M_{\text{ed\_ft}}$) edited on COUNTERFACT\textsuperscript{1} dataset and then being LoRA or DoRA fine-tuned.}
+\resizebox{0.8\textwidth}{!}{
+\begin{tabular}{ccccccccccccccc}
+\toprule
+\multirow{3}{*}{\textbf{CF\textsuperscript{1}}} & \multicolumn{7}{c}{\textbf{LoRA}} & \multicolumn{7}{c}{\textbf{DoRA}} \\
+ &  & \multicolumn{3}{c}{MEMIT} & \multicolumn{3}{c}{AlphaEdit} &  & \multicolumn{3}{c}{MEMIT} & \multicolumn{3}{c}{MEMIT} \\
+ \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+ & No edit & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$ & No edit & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$ \\
+\midrule
+BoolQ & 74.35 & 68.40 & 60.19 & 62.24 & 70.27 & 61.33 & 64.65 & 73.85 & 67.20 & 62.50 & 65.86 & 69.42 & 67.34 & 68.73 \\
+PIQA & 84.87 & 78.08 & 67.12 & 70.27 & 80.63 & 70.96 & 75.79 & 88.81 & 81.71 & 76.80 & 73.54 & 85.36 & 82.80 & 83.65 \\
+SIQA & 78.80 & 72.50 & 63.80 & 67.43 & 74.07 & 66.66 & 71.11 & 80.27 & 73.05 & 67.21 & 71.59 & 76.26 & 73.21 & 75.50 \\
+HellaSwag & 91.57 & 85.16 & 74.89 & 76.64 & 87.99 & 77.43 & 82.71 & 94.20 & 86.66 & 80.59 & 84.06 & 88.55 & 85.89 & 86.78 \\
+WinoGrande & 84.17 & 78.28 & 68.88 & 72.02 & 80.36 & 71.52 & 75.54 & 84.67 & 77.90 & 72.45 & 76.34 & 80.44 & 78.03 & 79.64 \\
+ARC-e & 84.17 & 77.44 & 67.38 & 69.70 & 79.96 & 70.37 & 75.96 & 90.10 & 82.89 & 77.92 & 74.60 & 85.60 & 83.03 & 83.89 \\
+ARC-c & 71.20 & 65.50 & 57.64 & 60.26 & 67.64 & 60.19 & 64.26 & 78.50 & 72.00 & 65.52 & 69.84 & 73.79 & 70.84 & 72.32 \\
+openbookqa & 80.80 & 74.34 & 65.42 & 68.39 & 75.95 & 67.59 & 72.15 & 84.80 & 78.86 & 72.56 & 77.28 & 80.56 & 78.14 & 79.75 \\
+
+\bottomrule
+\end{tabular}
+}
+\label{tab:ds_breakdown_llama3_cf_ftgroup2}
+\end{table*}

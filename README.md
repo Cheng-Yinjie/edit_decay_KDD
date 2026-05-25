@@ -5,25 +5,30 @@
   - [Environment](#1-environment)
   - [Datasets](#2-datasets)
   - [Models](#3-models)
+- [Supplementary materials](#supplement-materials)
+  - [Results validation](#res-valid)
+  - [Overall KE Performance](#ke-perf)
+  - [Overall Downstream-task Performance](#ds-perf)
+  - [Only Fine-tuning Edited or Non-Edited Layers](#selective-ft)
+  - [Activation-related analysis](#act-analysis)
 - [Examples](#examples)
   - [Basic Points](#basic-points)
-  - [Model Editing](#example-1-model-editing)
+  - [Knowledge Editing](#example-1-ke)
   - [Model fine-tuning](#example-2-model-fine-tuning)
   - [Downstream tasks evaluation](#example-3-downstream-tasks-evaluation)
   - [Perplexity Index](#example-4-perplexity-index)
   - [Manual Conversation](#example-5-manual-conversation)
-- [Code Reference](#code-reference)
-  - [Model Editing](#model-editing)
-  - [Model Fine-tuning](#model-fine-tuning)
-- [Results breakdown](#data-breakdown)
-  - [Overall KE Performance](#ke-perf)
-  - [Downstream-task Performance](#ds-perf)
-  - [Only Fine-tuning Edited or Non-Edited Layers](#selective-ft)
-  - [Activation-related analysis](#act-analysis)
+- [References](#references)
+  - [Code of KE](#code-of-ke)
+  - [Code of FT](#code-of-ft)
 
 
 ## **Settings**
 ### **1. Environment**
+Package: Hugging Face Transformers (v4.43) in PyTorch\
+GPU: A100 GPUs with bf16 precision\
+Optimizers: AdamW with learning rate 1𝑒 − 5, batch size 64, and 3 epochs
+
 #### 1.1. Auto-setup
 We recommend `conda` for managing Python, CUDA, and PyTorch; `pip` is for everything else. To get started, simply install `conda` and run the following command in the terminal:
 ```bash
@@ -45,10 +50,17 @@ conda install --name $ENV_NAME --file requirements.txt -y
 
 
 ### **2. Datasets**
-#### 2.1. Datasets for fine-tuning and evaluation
-To fine-tune our models, we use [Commonsense 170k](https://github.com/AGI-Edgerunners/LLM-Adapters/blob/main/ft-training_set/commonsense_170k.json) as our fine-tuning dataset, which is also used in paper [DoRA: Weight-Decomposed Low-Rank Adaptation](https://arxiv.org/abs/2402.09353). After downloading, put the downloaded file `commonsense_170k.json` under root directory.
+#### 2.1 Datasets for Knowledge Editing (KE)
+We use `zsRE` and `CounterFact` datasets for knowledge editing, as introduced in the paper [[1]](https://arxiv.org/abs/2210.07229). `CounterFact` comprises 21,919 pairs of factual and counterfactual statements,
+each paired with multiple paraphrased prompts. `zsRE` is a question-answering dataset. For our experiments, we use its evaluation subset, which comprises 19, 086 instances, each consisting of a factual statement and an associated paraphrased prompt. For this stage, we do not need to download the datasets in advance and they are downloaded automatically (refer to `./dsets/counterfact.py` and `./dsets/zsre.py`).
 
-To evaluate the fine-tuned model, we also use downstream tasks introduced in paper [DoRA: Weight-Decomposed Low-Rank Adaptation](https://arxiv.org/abs/2402.09353), they can be downloaded [here](https://github.com/AGI-Edgerunners/LLM-Adapters/tree/main/dataset). After downloading, organise them as follows:
+#### 2.2. Datasets for Fine-tuning (FT)
+To fine-tune our models, we use [Commonsense 170k](https://github.com/AGI-Edgerunners/LLM-Adapters/blob/main/ft-training_set/commonsense_170k.json) as our fine-tuning dataset, which is also used in paper [[2]](https://arxiv.org/abs/2402.09353). 
+It consists of 170, 000 data points across eight downstream tasks: BoolQ, PIQA, SIQA, HellaSwag, WinoGrande, ARC-e, 
+ARC-c, and OBQA. All downstream tasks are multiple-choice questions, except for BoolQ, which contains yes-or-no questions. 
+After downloading, put the downloaded file `commonsense_170k.json` under root directory.
+
+To evaluate the fine-tuned model, we also use downstream tasks introduced in paper [[2]](https://arxiv.org/abs/2402.09353), they can be downloaded [here](https://github.com/AGI-Edgerunners/LLM-Adapters/tree/main/dataset). After downloading, organise them as follows:
 ```
 # Folder `dataset` put under root directory
 dataset/
@@ -56,22 +68,22 @@ dataset/
 ├── ARC-Easy/
 └── etc./
 ```
-#### 2.2 Datasets for model editing
-We use `zsRE` and `CounterFact` datasets for model editing, as introduced in paper [Mass-Editing Memory in a Transformer](https://arxiv.org/abs/2210.07229). For this stage, we do not need to download the datasets in advance and they are downloaded automatically (refer to `./dsets/counterfact.py` and `./dsets/zsre.py`).
+
+#### 2.3. Supplementary FT Dataset
+`HotpotQA`, a multi-hop question-answering [dataset](https://huggingface.co/datasets/hotpotqa/hotpot_qa) 
+containing 97,900 entities. Download the dataset and put it in the **same** folder as the `Commonsense` dataset.
 
 ### **3. Models**
 For out experiments, we adopt the following models:
-| Model name | Year of release | Num of parameters | Huggingface handle |
-|---|---|---|---|
-| GPT2-XL | 2019 | 1.61B | openai-community/gpt2-xl |
-| GPT-J-6B | 2021 | 6.05B | EleutherAI/gpt-j-6b |
-| Llama2-7B-hf | 2023 | 6.74B | meta-llama/Llama-2-7b-hf |
-| Llama3.1-8B-Instruct | 2024 | 8.03B | meta-llama/Llama-3.1-8B-Instruct |
-| DeepSeek-R1-Distill-Llama-8B | 2025 | 8.03B | deepseek-ai/DeepSeek-R1-Distill-Llama-8B |
- - [gpt2-xl](https://huggingface.co/openai-community/gpt2-xl)
- - [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf)
- - [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
- 
+
+| Model name                                                                                      | Year of release | Num of parameters | Huggingface handle                        |
+|:------------------------------------------------------------------------------------------------| :-------------: | :---------------: | :---------------------------------------- |
+| [GPT2-XL](https://huggingface.co/openai-community/gpt2-xl)                                      | 2019            | 1.61B             | openai-community/gpt2-xl                  |
+| [GPT-J-6B](https://huggingface.co/EleutherAI/gpt-j-6b)                                          | 2021            | 6.05B             | EleutherAI/gpt-j-6b                       |
+| [Llama2-7B-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf)                                 | 2023            | 6.74B             | meta-llama/Llama-2-7b-hf                  |
+| [Llama3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)                 | 2024            | 8.03B             | meta-llama/Llama-3.1-8B-Instruct          |
+| [DeepSeek-R1-Distill-Llama-8B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B) | 2025            | 8.03B             | deepseek-ai/DeepSeek-R1-Distill-Llama-8B  |
+
 To be notice, for Llama series, there are extra authentication steps:
  - Apply for [model accesses](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/discussions/142)
  - Prepare a [Huggingface token](https://huggingface.co/docs/hub/security-tokens)
@@ -111,7 +123,7 @@ def model_load(model_path: str, model_name: str = " ", adapter_path: str = " ", 
 It needs **four** parameters: `model_name`, `model_path`, `adapter_name` and `adapter_path`. `model_name` is the name of the model used. If `model_path` not specified (" " or null), model will be downloaded from Huggingface. If `adapter_name` and `adapter_path` not specofoed, no fine-tuning adapter shall be loaded, which means the original model will be provided.
 
 
-### **Example 1. Model Editing**
+### **Example 1. Knowledge Editing**
 `run_edit.py` and `run_edit.sh` are scripts we need, it has two functions: **editing** and **evaluating**. 
 
 Users can edit a model and evaluate it or evaluate a saved model without doing editions. The outputs are evaluation of edited model and edited model (optional). Evaluation results are stored under `./results/edit_method(e.g. MEMIT or ROME)`. Input the following commands in the terminal to run editing:
@@ -121,9 +133,9 @@ sbatch run_edit.sh
 # Run with nodes or local devices
 bash run_edit.sh
 ```
-Below code block demonstrates the parameters for model editing, `MODEL_NAME`, `MODEL_PATH`, `ADAPTER_NAME` and `ADAPTER_PATH` are input parameters for function model_load introduced in [Load model with adapters](#12-load-model-with-adapters). 
+Below code block demonstrates the parameters for KE, `MODEL_NAME`, `MODEL_PATH`, `ADAPTER_NAME` and `ADAPTER_PATH` are input parameters for function model_load introduced in [Load model with adapters](#12-load-model-with-adapters). 
 
-`DS_NAME` is the dataset used for editing (e.g. zsRE, CounterFactfor); `N_EDITS` means the number of editings; `ALG_NAMES` represents the algorithm used for model editing (e.g. MEMIT, ROME); `HPARAMS_FNAMES` is the editing parameters with respective to the model. 
+`DS_NAME` is the dataset used for editing (e.g. zsRE, CounterFactfor); `N_EDITS` means the number of editings; `ALG_NAMES` represents the algorithm used for KE (e.g. MEMIT, ROME); `HPARAMS_FNAMES` is the editing parameters with respective to the model. 
 
 `EVAL_ONLY` controls whether the model needs editing: if it is 0, model will be edited first and evaluated then, if it is 1 then it will only be evaluated. `MODEL_SAVE` is whether the edited model will be saved: if it is 0 then the model will not be saved, vice versa.
 
@@ -209,9 +221,13 @@ adapter_folder = "new_model_lora_gpt2-xl_250316"
 ```
 
 
-## **Code Reference**
-### **Model Editing**
-For demos and more information about model editing using MEMIT or ROME, please refer to [MEMIT](https://github.com/kmeng01/memit/blob/main) and [EasyEdit](https://github.com/zjunlp/EasyEdit/tree/main).
+## **References**
+[[1] Mass-Editing Memory in a Transformer](https://arxiv.org/pdf/2210.07229)\
+[[2] DoRA: Weight-Decomposed Low-Rank Adaptation](https://arxiv.org/abs/2402.09353)
 
-### **Model Fine-tuning**
+
+### **Code of KE**
+For demos and more information about KE using MEMIT or ROME, please refer to [MEMIT](https://github.com/kmeng01/memit/blob/main) and [EasyEdit](https://github.com/zjunlp/EasyEdit/tree/main).
+
+### **Code of FT**
 For LoRA, refer to [LoRA](https://github.com/microsoft/LoRA); for DoRA, refer to [DoRA](https://github.com/NVlabs/DoRA).
