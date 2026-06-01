@@ -1,8 +1,10 @@
-cff-version: 1.0.0
-message: "If you use this software, please cite it as below."
-preferred-citation:
-  type: article
-  authors:
+cff-version: 1.2.0
+message: "If you use this code or results, please cite the associated paper."
+
+title: "Code and Experimental Results for: Can Fine-Tuning Erase Edits?"
+version: "1.0.0"
+
+authors:
   - family-names: "Cheng"
     given-names: "Yinjie"
   - family-names: "Youssef"
@@ -13,6 +15,20 @@ preferred-citation:
     given-names: "Jörg"
   - family-names: "Zhao"
     given-names: "Zhixue"
-  journal: "KDD 2026 paper"
+
+preferred-citation:
+  type: article
   title: "Can Fine-Tuning Erase Edits? On the Fragile Coexistence of Knowledge Editing and Fine-tuning"
+  journal: "KDD 2026"
   year: 2026
+  authors:
+    - family-names: "Cheng"
+      given-names: "Yinjie"
+    - family-names: "Youssef"
+      given-names: "Paul"
+    - family-names: "Seifert"
+      given-names: "Christin"
+    - family-names: "Schlötterer"
+      given-names: "Jörg"
+    - family-names: "Zhao"
+      given-names: "Zhixue"
