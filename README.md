@@ -1,4 +1,4 @@
-# Can Fine-Tuning Erase Edits? On the Fragile Coexistence of Knowledge Editing and Fine-tuning
+# Can Fine-Tuning Erase Edits? On the Fragile Coexistence of Knowledge Editing and Fine-tuning [![DOI](https://zenodo.org/badge/1256419275.svg)](https://doi.org/10.5281/zenodo.20497129)
 
 ## **Table of Contents**
 - [Settings](#settings)
@@ -23,7 +23,7 @@
   - [Code of KE](#code-of-ke)
   - [Code of FT](#code-of-ft)
 
-
+  
 ## **Settings**
 ### **1. Environment**
 Package: Hugging Face Transformers (v4.43) in PyTorch\
