@@ -6,8 +6,8 @@ type: software
 abstract: "Code and Experimental Results for KDD 2026 paper: Can Fine-Tuning Erase Edits? On the Fragile Coexistence of Knowledge Editing and Fine-tuning"
 message: "If you use this software, please cite it as below."
 authors:
-  - given-names: Cheng
-    family-names: Yinjie
+  - given-names: Yinjie
+    family-names: Cheng
     affiliation: University of Sheffield
     orcid: "https://orcid.org/0009-0005-3051-439X"
 keywords:
