@@ -1,18 +1,18 @@
-cff-version: 1.2.0
+cff-version: 1.0.0
 message: "If you use this software, please cite it as below."
 preferred-citation:
   type: article
   authors:
-  - family-names: "Meng"
-    given-names: "Kevin"
-  - family-names: "Sen Sharma"
-    given-names: "Arnab"
-  - family-names: "Andonian"
-    given-names: "Alex"
-  - family-names: "Belinkov"
-    given-names: "Yonatan"
-  - family-names: "Bau"
-    given-names: "David"
-  journal: "arXiv preprint arXiv:2210.07229"
-  title: "Mass-Editing Memory in a Transformer"
-  year: 2022
+  - family-names: "Cheng"
+    given-names: "Yinjie"
+  - family-names: "Youssef"
+    given-names: "Paul"
+  - family-names: "Seifert"
+    given-names: "Christin"
+  - family-names: "Schlötterer"
+    given-names: "Jörg"
+  - family-names: "Zhao"
+    given-names: "Zhixue"
+  journal: "KDD 2026 paper"
+  title: "Can Fine-Tuning Erase Edits? On the Fragile Coexistence of Knowledge Editing and Fine-tuning"
+  year: 2026
