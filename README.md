@@ -1,5 +1,4 @@
-# Can Fine-Tuning Erase Edits? On the Fragile Coexistence of Knowledge Editing and Fine-tuning [![DOI](https://zenodo.org/badge/1256419275.svg)](https://doi.org/10.5281/zenodo.20497129)
-
+# Can Fine-Tuning Erase Edits? On the Fragile Coexistence of Knowledge Editing and Fine-tuning [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20497129.svg)](https://doi.org/10.5281/zenodo.20497129)
 ## **Table of Contents**
 - [Settings](#settings)
   - [Environment](#1-environment)
